@@ -83,6 +83,27 @@ test('Grid Paths renderer and navigation surface stay connected', () => {
   assert.match(html, /id="trace-history"/);
 });
 
+test('custom Grid Paths experiments clamp input and build valid traces for independent boards', () => {
+  const start = app.indexOf('function rebuildGrid(');
+  const end = app.indexOf('\nfunction rebuildGraph', start);
+  const traceBuilder = new Function('step', 'initial', 'renderStep', 'gridSize', `let selected=initial, stepIndex=0; ${app.slice(start, end)}; return (rows, cols) => { rebuildGrid(rows, cols); return selected; };`);
+  for (const [rows, cols, expected] of [[2, 2, 2], [4, 5, 35], [6, 7, 462], [99, 8, 462], [0, 1, 2]]) {
+    const build = traceBuilder((title, tag, copy, caption, visual, line) => ({ title, tag, copy, caption, state: visual, line }), { steps: [] }, () => {}, [3, 4]);
+    const state = build(rows, cols);
+    const final = state.steps.at(-1).state;
+    assert.equal(final.rows, Math.min(6, Math.max(2, rows)));
+    assert.equal(final.cols, Math.min(7, Math.max(2, cols)));
+    assert.equal(final.values.at(-1).at(-1), expected);
+    assert.equal(state.steps.length, (final.rows - 1) * (final.cols - 1) + 2);
+    for (const trace of state.steps) {
+      for (let r = 1; r < trace.state.rows; r++) for (let c = 1; c < trace.state.cols; c++) {
+        const value = trace.state.values[r][c];
+        if (value != null) assert.equal(value, trace.state.values[r - 1][c] + trace.state.values[r][c - 1]);
+      }
+    }
+  }
+});
+
 test('Knapsack trace agrees with an exhaustive independent solution', () => {
   const items = lessons.find((item) => item.id === 'knapsack');
   const weights = [3, 2, 4];
