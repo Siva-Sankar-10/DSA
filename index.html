@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f5" />
+    <meta name="description" content="A visual field guide to data structures and algorithms. Learn the idea, trace every step, and understand the trade-offs." />
+    <meta property="og:title" content="Forma — Learn algorithms by seeing them" />
+    <meta property="og:description" content="A visual field guide to data structures and algorithms. Learn the idea, trace every step, and understand the trade-offs." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Forma — Learn algorithms by seeing them</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="Forma home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>forma<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-center"><span class="status-dot"></span> THE ALGORITHM FIELD GUIDE</div>
+      <div class="topbar-right"><span class="edition">A STUDY IN LOGIC & MOTION</span><a class="github-link" href="https://github.com/Siva-Sankar-10/DSA" target="_blank" rel="noreferrer" aria-label="Open the project on GitHub">↗</a></div>
+    </header>
+
+    <main class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-label">LIBRARY <span id="lesson-total">12</span></div>
+        <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Find an algorithm" autocomplete="off" /><kbd>/</kbd></label>
+        <nav id="lesson-nav" class="nav-list" aria-label="Algorithm lessons"></nav>
+        <div class="sidebar-note"><span class="note-rule"></span><p>Start with the shape of the problem. The code comes after.</p><span class="note-index">FIELD NOTE&nbsp; / &nbsp;001</span></div>
+        <div class="sidebar-footer"><span>DESIGNED FOR THE CURIOUS</span><span>© FORMA 2026</span></div>
+      </aside>
+
+      <section class="main-column">
+        <div class="lesson-kicker"><span class="kicker-mark">01</span><span id="crumb">FOUNDATIONS / SEARCH</span><span class="kicker-line"></span><span id="lesson-count">LESSON 01 OF 12</span></div>
+        <div class="lesson-heading">
+          <div><p class="eyebrow" id="lesson-topic">SEARCH · ARRAYS</p><h1 id="lesson-title">Binary search</h1><p class="dek" id="lesson-subtitle">A sorted list is a map. Keep folding it in half until the answer appears.</p></div>
+          <button class="bookmark" id="bookmark" aria-label="Save lesson" title="Save lesson">☆</button>
+        </div>
+
+        <div class="lesson-tabs" role="tablist" aria-label="Lesson sections"><button class="tab active" data-tab="visual" role="tab" aria-selected="true">01 <span>Visualise</span></button><button class="tab" data-tab="understand" role="tab" aria-selected="false">02 <span>Understand</span></button><button class="tab" data-tab="code" role="tab" aria-selected="false">03 <span>Code & complexity</span></button></div>
+
+        <div class="content-grid">
+          <section class="primary-panel">
+            <div class="visual-card" id="visual-panel">
+              <div class="card-topline"><span class="panel-label"><span class="live-dot"></span> LIVE TRACE</span><button class="quiet-button" id="reset">↺ <span>Reset</span></button></div>
+              <div class="stage-heading"><div><h2 id="stage-title">Cut the search space in half</h2><p id="step-caption">Compare the middle value with the target.</p></div><div class="step-count"><span id="step-number">01</span><span class="step-slash">/</span><span id="step-total">07</span></div></div>
+              <div class="array-stage" id="visualization" aria-live="polite"></div>
+              <div class="stage-legend" id="legend"><span><i class="legend-chip chip-active"></i>Active range</span><span><i class="legend-chip chip-pivot"></i>Midpoint</span><span><i class="legend-chip chip-target"></i>Target</span></div>
+              <div class="trace-controls"><div class="playback"><button class="control-button" id="prev" aria-label="Previous step">←</button><button class="play-button" id="play"><span class="play-icon">▶</span><span>Play trace</span></button><button class="control-button" id="next" aria-label="Next step">→</button></div><div class="speed-control"><span>SPEED</span><button data-speed="0.75">0.75×</button><button class="speed-active" data-speed="1">1×</button><button data-speed="1.5">1.5×</button></div></div>
+              <div class="progress-track"><span id="progress"></span></div>
+            </div>
+
+            <div class="explanation-card"><div class="explain-icon">✳</div><div><span class="panel-label">THE IDEA</span><p id="idea-copy">Because the list is sorted, the middle tells us which half cannot contain the answer. Discard it. Repeat.</p></div><button id="idea-more" class="text-arrow" aria-label="Read more">↗</button></div>
+
+            <section class="detail-panel hidden" id="understand-panel"><div class="detail-header"><div><span class="panel-label">THE REASONING</span><h2>Make each comparison count.</h2></div><span class="detail-number">A / 01</span></div><p id="long-copy"></p><div class="insight-grid" id="insights"></div></section>
+
+            <section class="detail-panel hidden" id="code-panel"><div class="detail-header"><div><span class="panel-label">A SMALL, PRECISE RECIPE</span><h2>Pseudocode</h2></div><button id="copy-code" class="quiet-button">▣ <span>Copy</span></button></div><pre class="code-block"><code id="pseudo"></code></pre><div class="complexity-row" id="complexity"></div><div class="language-section"><span class="panel-label">IMPLEMENTATION</span><div class="language-tabs"><button class="lang active" data-lang="javascript">JavaScript</button><button class="lang" data-lang="python">Python</button></div><pre class="code-block"><code id="implementation"></code></pre></div></section>
+          </section>
+
+          <aside class="lesson-aside"><div class="aside-card input-card"><div class="aside-top"><span class="panel-label">TRY IT YOURSELF</span><span class="aside-spark">↗</span></div><p class="aside-copy">Change the input. Then watch the steps change with it.</p><label class="field-label" for="array-input">ARRAY VALUES <span>comma separated</span></label><input id="array-input" class="text-field" value="4, 8, 12, 16, 23, 38, 56" /><label class="field-label" for="target-input">TARGET VALUE</label><div class="input-inline"><input id="target-input" class="text-field" value="23" /><button id="apply-input" class="apply-button">Run trace <span>→</span></button></div><p class="input-hint" id="input-hint">Binary search needs a sorted array.</p></div>
+            <div class="aside-card complexity-card"><span class="panel-label">AT A GLANCE</span><div class="complexity-table" id="aside-complexity"></div><div class="complexity-foot"><span>SPACE IN THIS TRACE</span><span id="space-note">O(1)</span></div></div>
+            <div class="aside-quote"><span class="quote-mark">“</span><p id="quote-copy">The shortest path between a question and its answer is often to remove half the questions.</p><span class="quote-credit">A NOTE ON SEARCH</span></div>
+          </aside>
+        </div>
+        <footer class="lesson-footer"><button id="previous-lesson" class="lesson-step-link">← <span>Previous lesson</span></button><span id="footer-position">01 / 12</span><button id="next-lesson" class="lesson-step-link"> <span>Next lesson</span> →</button></footer>
+      </section>
+      <div class="mobile-nav-wrap"><button id="mobile-library" class="mobile-library">☷ &nbsp; Browse lessons</button></div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
