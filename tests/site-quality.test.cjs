@@ -119,11 +119,12 @@ test('Knapsack trace agrees with an exhaustive independent solution', () => {
 });
 
 test('GitHub Pages deployment uses one run-specific artifact for upload and deploy', () => {
-  const artifactNames = [...workflow.matchAll(/name: (github-pages-\$\{\{ github\.run_attempt \}\})/g)].map((match) => match[1]);
-  const deployedName = workflow.match(/artifact_name: (github-pages-\$\{\{ github\.run_attempt \}\})/)?.[1];
+  const artifactNames = [...workflow.matchAll(/name: (github-pages-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\})/g)].map((match) => match[1]);
+  const deployedName = workflow.match(/artifact_name: (github-pages-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\})/)?.[1];
   assert.equal(artifactNames.length, 2);
   assert.equal(deployedName, artifactNames[0]);
   assert.equal(artifactNames[1], artifactNames[0]);
+  assert.match(workflow, /Let Pages index the artifact[\s\S]*run: sleep 5[\s\S]*artifact_name/);
   assert.match(workflow, /workflow_dispatch/);
 });
 
