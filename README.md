@@ -2,15 +2,17 @@
 
 Forma is a small, visual field guide to data structures and algorithms. It pairs an explanation with a trace you can step through, pseudocode, language examples, and complexity notes.
 
+**Live site:** [siva-sankar-10.github.io/DSA](https://siva-sankar-10.github.io/DSA/)
+
 ## Run locally
 
 This is a static site: no build step, runtime dependency, or environment variable is needed. Open `index.html` in a browser, or serve this directory with any static file server.
 
 ## Publish with GitHub Pages
 
-The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. Once the site files are at the repository root, push to the `main` branch. In the repository settings, open **Pages** and set the source to **GitHub Actions**. The workflow publishes the static site; no build command or hosting account is needed.
+The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. It publishes the static site on every push to the `main` branch. The source is set to **GitHub Actions** in repository settings; no build command or extra hosting account is needed.
 
-To add the site to the supplied empty `DSA` repository, upload the **contents** of this directory so that `index.html` and `.github` are at the repository root. After the first successful workflow run, GitHub Pages shows the published address under **Settings → Pages**. The workflow also runs for future pushes to `main`.
+GitHub Pages shows the published address under **Settings → Pages**. Keep `index.html`, `app.js`, `styles.css`, and `.github/workflows/pages.yml` at the repository root when making changes.
 
 ## Deploy to Vercel (optional)
 
