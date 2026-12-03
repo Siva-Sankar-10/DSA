@@ -1,39 +1,35 @@
 # Forma
 
-Forma is a small, visual field guide to data structures and algorithms. It pairs an explanation with a trace you can step through, pseudocode, language examples, and complexity notes.
+Forma is an interactive field guide to algorithms and data structures. Each lesson pairs a concrete problem with a step-by-step trace, pseudocode, JavaScript and Python implementations, and complexity notes. Search, sorting, graph, grid, tree, dynamic programming, and other lessons each use a visualization suited to the idea being taught.
 
 **Live site:** [siva-sankar-10.github.io/DSA](https://siva-sankar-10.github.io/DSA/)
 
 ## Run locally
 
-This is a static site: no build step, runtime dependency, or environment variable is needed. Open `index.html` in a browser, or serve this directory with any static file server.
+This is a static site with no build step or runtime dependency. Open `index.html` in a browser, or serve this directory with any static file server.
 
 ## Publish with GitHub Pages
 
-The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. It publishes the static site on every push to the `main` branch. The source is set to **GitHub Actions** in repository settings; no build command or extra hosting account is needed.
+The workflow at `.github/workflows/pages.yml` deploys the static site whenever changes reach `main`. In repository settings, set Pages' build and deployment source to **GitHub Actions**. No build command is required.
 
-GitHub Pages shows the published address under **Settings → Pages**. Keep `index.html`, `app.js`, `styles.css`, and `.github/workflows/pages.yml` at the repository root when making changes.
+Keep `index.html`, `app.js`, `styles.css`, and the workflow at the repository root. The live URL appears under **Settings → Pages** after the workflow completes.
 
-## Deploy to Vercel (optional)
+## Deploy to Vercel
 
-Import the repository in Vercel and set the project root to the directory containing `index.html`. Leave the framework preset as **Other**. There is no build command; the output directory is the project root.
+Import this repository and choose **Other** as the framework preset. Leave the build command empty and use the project root as the output directory.
 
-To make this directory the root of a repository, move its contents to the repository root before importing it. To deploy as a monorepo project, keep the directory and use `dsa-learning-site` as the Vercel root directory.
+## Lessons and interactions
 
-## Lessons
+The current 25-lesson catalogue covers searching, array techniques, sorting, recursion, dynamic programming, graph traversal, data structures, backtracking, intervals, bit operations, and complexity analysis. Lessons pair worked examples with step navigation, playback, code line highlighting, and JavaScript/Python implementations. The Grid Paths lesson animates a perspective board, shows the active cell equation and filled-cell count, and keeps earlier reasoning available as the trace advances. Experiment controls let you change a target, window or board size, graph start node, or sorting sample. Bookmarks and completed lessons are saved in the browser.
 
-The current library covers searching, sorting, recursion, graph traversal, core data structures, dynamic programming, and growth analysis. It is a curated starting set rather than an exhaustive catalogue of every algorithm.
-
-Lesson content and trace builders live in `app.js`. Each lesson entry contains its explanation, pseudocode, JavaScript and Python implementations, complexity notes, and a trace kind. Add an entry to `lessons`, then extend `buildTrace()` when the new lesson needs a custom animation. The interface creates the library navigation from that catalogue.
-
-The visualiser supports editable numeric input, step-by-step and timed playback, playback speed, keyboard navigation (← / →), lesson search (/), bookmarks saved in local storage, and direct links using hash routes.
+Lessons are data entries in `app.js`. Add the explanation, pseudocode, implementations, complexity notes, and trace steps to the catalogue. Extend the visual renderer or trace builder when a new algorithm needs its own model; the site intentionally uses different diagrams for arrays, graphs, grids, trees, stacks, and other structures.
 
 ## Project structure
 
 ```text
 index.html       Application shell and accessible controls
 styles.css       Responsive visual system
-app.js           Lesson catalogue and trace engine
+app.js           Lesson catalogue, trace builders, and interactions
 favicon.svg      Forma mark
 vercel.json      Static hosting settings
 .github/         GitHub Pages deployment workflow
