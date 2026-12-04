@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const app = fs.readFileSync('app.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
+const studioCss = fs.readFileSync('studio.css', 'utf8');
 const workflow = fs.readFileSync('.github/workflows/pages.yml', 'utf8');
 
 function loadLessons() {
@@ -137,3 +138,13 @@ test('visual system retains reduced-motion support and the requested earthy pale
   assert.match(html, /Content-Security-Policy/);
   assert.match(html, /connect-src 'none'/);
 });
+
+test('lesson studio keeps the full-width trace, linked teaching panels, and responsive layout', () => {
+  assert.match(html, /href="\.\/studio\.css"/);
+  assert.match(studioCss, /grid-template-areas:"header header" "visual visual" "concept concept" "problem problem" "pseudo insight"/);
+  assert.match(studioCss, /grid-template-areas:"header" "visual" "concept" "problem" "pseudo" "insight"/);
+  assert.match(studioCss, /--green:#c1df98/);
+  assert.match(studioCss, /--blue:#d8b17d/);
+  assert.match(studioCss, /prefers-reduced-motion:reduce/);
+});
+
